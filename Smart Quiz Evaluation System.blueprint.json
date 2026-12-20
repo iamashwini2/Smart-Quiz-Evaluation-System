@@ -1,0 +1,1431 @@
+{
+    "name": "Smart Quiz Evaluation System",
+    "flow": [
+        {
+            "id": 1,
+            "module": "google-sheets:watchRows",
+            "version": 2,
+            "parameters": {
+                "from": "drive",
+                "mode": "select",
+                "limit": 2,
+                "sheetId": "Form responses 1",
+                "__IMTCONN__": 14116428,
+                "spreadsheetId": "/1TbG-Udc5EhBd_2exu40QPaCxUOJ6_R-KY2PM-WHt1so",
+                "tableFirstRow": "A1:Z1",
+                "includesHeaders": true,
+                "valueRenderOption": "FORMATTED_VALUE",
+                "dateTimeRenderOption": "FORMATTED_STRING"
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "21200c1b48989271"
+                },
+                "restore": {
+                    "parameters": {
+                        "from": {
+                            "label": "My Drive"
+                        },
+                        "mode": {
+                            "label": "Search by path"
+                        },
+                        "sheetId": {
+                            "label": "Form responses 1"
+                        },
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                            },
+                            "label": "Ashwini's Google connectionashgowda4884@gmail.com"
+                        },
+                        "spreadsheetId": {
+                            "path": [
+                                "Smart Quiz Evaluation System (Responses)"
+                            ]
+                        },
+                        "includesHeaders": {
+                            "label": "Yes"
+                        },
+                        "valueRenderOption": {
+                            "mode": "chose",
+                            "label": "Formatted value"
+                        },
+                        "dateTimeRenderOption": {
+                            "mode": "chose",
+                            "label": "Formatted string"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    },
+                    {
+                        "name": "mode",
+                        "type": "select",
+                        "label": "Search Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "includesHeaders",
+                        "type": "select",
+                        "label": "Table contains headers",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                true,
+                                false
+                            ]
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "type": "uinteger",
+                        "label": "Limit",
+                        "required": true
+                    },
+                    {
+                        "name": "valueRenderOption",
+                        "type": "select",
+                        "label": "Value render option",
+                        "validate": {
+                            "enum": [
+                                "FORMATTED_VALUE",
+                                "UNFORMATTED_VALUE",
+                                "FORMULA"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "dateTimeRenderOption",
+                        "type": "select",
+                        "label": "Date and time render option",
+                        "validate": {
+                            "enum": [
+                                "SERIAL_NUMBER",
+                                "FORMATTED_STRING"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "file",
+                        "label": "Spreadsheet ID",
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "select",
+                        "label": "Sheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "tableFirstRow",
+                        "type": "text",
+                        "label": "Row with headers",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "__ROW_NUMBER__",
+                        "type": "number",
+                        "label": "Row number"
+                    },
+                    {
+                        "name": "__SPREADSHEET_ID__",
+                        "type": "text",
+                        "label": "Spreadsheet ID"
+                    },
+                    {
+                        "name": "__SHEET__",
+                        "type": "text",
+                        "label": "Sheet"
+                    },
+                    {
+                        "name": "0",
+                        "type": "text",
+                        "label": "Timestamp (A)"
+                    },
+                    {
+                        "name": "1",
+                        "type": "text",
+                        "label": "What is Python? \n (B)"
+                    },
+                    {
+                        "name": "2",
+                        "type": "text",
+                        "label": "HTML stands for:   (C)"
+                    },
+                    {
+                        "name": "3",
+                        "type": "text",
+                        "label": "Which data structure follows FIFO?   (D)"
+                    },
+                    {
+                        "name": "4",
+                        "type": "text",
+                        "label": "Which language is used for styling web pages?   (E)"
+                    },
+                    {
+                        "name": "5",
+                        "type": "text",
+                        "label": "(F)"
+                    },
+                    {
+                        "name": "6",
+                        "type": "text",
+                        "label": "(G)"
+                    },
+                    {
+                        "name": "7",
+                        "type": "text",
+                        "label": "(H)"
+                    },
+                    {
+                        "name": "8",
+                        "type": "text",
+                        "label": "(I)"
+                    },
+                    {
+                        "name": "9",
+                        "type": "text",
+                        "label": "(J)"
+                    },
+                    {
+                        "name": "10",
+                        "type": "text",
+                        "label": "(K)"
+                    },
+                    {
+                        "name": "11",
+                        "type": "text",
+                        "label": "(L)"
+                    },
+                    {
+                        "name": "12",
+                        "type": "text",
+                        "label": "(M)"
+                    },
+                    {
+                        "name": "13",
+                        "type": "text",
+                        "label": "(N)"
+                    },
+                    {
+                        "name": "14",
+                        "type": "text",
+                        "label": "(O)"
+                    },
+                    {
+                        "name": "15",
+                        "type": "text",
+                        "label": "(P)"
+                    },
+                    {
+                        "name": "16",
+                        "type": "text",
+                        "label": "(Q)"
+                    },
+                    {
+                        "name": "17",
+                        "type": "text",
+                        "label": "(R)"
+                    },
+                    {
+                        "name": "18",
+                        "type": "text",
+                        "label": "(S)"
+                    },
+                    {
+                        "name": "19",
+                        "type": "text",
+                        "label": "(T)"
+                    },
+                    {
+                        "name": "20",
+                        "type": "text",
+                        "label": "(U)"
+                    },
+                    {
+                        "name": "21",
+                        "type": "text",
+                        "label": "(V)"
+                    },
+                    {
+                        "name": "22",
+                        "type": "text",
+                        "label": "(W)"
+                    },
+                    {
+                        "name": "23",
+                        "type": "text",
+                        "label": "(X)"
+                    },
+                    {
+                        "name": "24",
+                        "type": "text",
+                        "label": "(Y)"
+                    },
+                    {
+                        "name": "25",
+                        "type": "text",
+                        "label": "(Z)"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "util:SetVariables",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "variables": [
+                    {
+                        "name": "q1_score",
+                        "value": "{{if(lower(trim(1.`1`)) = \"programming language\"; 1; 0)}}"
+                    },
+                    {
+                        "name": "q2_score",
+                        "value": "{{if(lower(trim(1.`2`)) = \"hypertext markup language\"; 1; 0)}}"
+                    },
+                    {
+                        "name": "q3_score",
+                        "value": "{{if(lower(trim(1.`3`)) = \"queue\"; 1; 0)}}"
+                    },
+                    {
+                        "name": "q4_score",
+                        "value": "{{if(lower(trim(1.`4`)) = \"css\"; 1; 0)}}"
+                    }
+                ]
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0
+                },
+                "restore": {},
+                "expect": [
+                    {
+                        "name": "variables",
+                        "label": "Variables",
+                        "type": "array",
+                        "default": [
+                            {}
+                        ],
+                        "labels": {
+                            "add": "Add variable"
+                        },
+                        "validate": {
+                            "unique": {
+                                "by": "name"
+                            },
+                            "minItems": 1
+                        },
+                        "spec": {
+                            "type": "collection",
+                            "label": "Variable",
+                            "spec": [
+                                {
+                                    "name": "name",
+                                    "label": "Variable name",
+                                    "type": "text",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "label": "Variable value",
+                                    "type": "any"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "q1_score",
+                        "label": "q1_score",
+                        "type": "any"
+                    },
+                    {
+                        "name": "q2_score",
+                        "label": "q2_score",
+                        "type": "any"
+                    },
+                    {
+                        "name": "q3_score",
+                        "label": "q3_score",
+                        "type": "any"
+                    },
+                    {
+                        "name": "q4_score",
+                        "label": "q4_score",
+                        "type": "any"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "module": "util:SetVariable2",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "name": "total_score",
+                "value": "{{sum(3.q1_score; 3.q2_score; 3.q3_score; 3.q4_score)}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0
+                },
+                "restore": {},
+                "expect": [
+                    {
+                        "name": "name",
+                        "label": "Variable name",
+                        "type": "text",
+                        "required": true
+                    },
+                    {
+                        "name": "value",
+                        "label": "Variable value",
+                        "type": "any"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "total_score",
+                        "label": "total_score",
+                        "type": "any"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 5,
+            "module": "util:SetVariable2",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "name": "percentage",
+                "value": "{{4.total_score * 25}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0
+                },
+                "restore": {},
+                "expect": [
+                    {
+                        "name": "name",
+                        "label": "Variable name",
+                        "type": "text",
+                        "required": true
+                    },
+                    {
+                        "name": "value",
+                        "label": "Variable value",
+                        "type": "any"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "percentage",
+                        "label": "percentage",
+                        "type": "any"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 6,
+            "module": "util:SetVariable2",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "name": "grade",
+                "value": "{{if(5.percentage >= 90; \"A+\"; if(5.percentage >= 80; \"A\"; if(5.percentage >= 70; \"B\"; if(5.percentage >= 60; \"C\"; if(5.percentage >= 40; \"D\"; \"F\")))))}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 0
+                },
+                "restore": {},
+                "expect": [
+                    {
+                        "name": "name",
+                        "label": "Variable name",
+                        "type": "text",
+                        "required": true
+                    },
+                    {
+                        "name": "value",
+                        "label": "Variable value",
+                        "type": "any"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "grade",
+                        "label": "grade",
+                        "type": "any"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 7,
+            "module": "util:SetVariable2",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "name": "result",
+                "value": "{{if(5.percentage >= 40; \"PASS\"; \"FAIL\")}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1500,
+                    "y": 0
+                },
+                "restore": {},
+                "expect": [
+                    {
+                        "name": "name",
+                        "label": "Variable name",
+                        "type": "text",
+                        "required": true
+                    },
+                    {
+                        "name": "value",
+                        "label": "Variable value",
+                        "type": "any"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "result",
+                        "label": "result",
+                        "type": "any"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 8,
+            "module": "google-sheets:addRow",
+            "version": 2,
+            "parameters": {
+                "__IMTCONN__": 14116806
+            },
+            "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "values": {
+                    "0": "",
+                    "1": "",
+                    "2": "{{4.total_score}}",
+                    "3": "{{5.percentage}}",
+                    "4": "{{6.grade}}",
+                    "5": "{{7.result}}",
+                    "6": "{{1.`0`}}"
+                },
+                "sheetId": "Sheet1",
+                "spreadsheetId": "/1zpYzzFdnPBZPquxEKueezfEDlxfFS4AO3dPBT62jKhM",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "useColumnHeaders": false,
+                "valueInputOption": "USER_ENTERED",
+                "insertUnformatted": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1800,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "label": "Ashwini's Google connection"
+                        }
+                    },
+                    "expect": {
+                        "mode": {
+                            "mode": "chose",
+                            "label": "Search by path",
+                            "nested": [
+                                {
+                                    "name": "from",
+                                    "type": "select",
+                                    "label": "Drive",
+                                    "options": [
+                                        {
+                                            "label": "My Drive",
+                                            "value": "drive",
+                                            "nested": [
+                                                {
+                                                    "name": "spreadsheetId",
+                                                    "type": "file",
+                                                    "label": "Spreadsheet Name",
+                                                    "options": {
+                                                        "ids": true,
+                                                        "store": "rpc://google-sheets@2/listSpreadsheets",
+                                                        "nested": [
+                                                            {
+                                                                "name": "sheetId",
+                                                                "type": "select",
+                                                                "label": "Sheet Name",
+                                                                "options": {
+                                                                    "store": "rpc://google-sheets@2/rpcSheet",
+                                                                    "nested": [
+                                                                        {
+                                                                            "name": "includesHeaders",
+                                                                            "type": "select",
+                                                                            "label": "Table contains headers",
+                                                                            "default": true,
+                                                                            "options": [
+                                                                                {
+                                                                                    "label": "Yes",
+                                                                                    "value": true,
+                                                                                    "nested": [
+                                                                                        {
+                                                                                            "help": "When enabled, column header names are used as stable IDs. This protects mappings when columns are added, removed, or reordered in the table. Leave it disabled if you need the module to continue working when columns are renamed (in which case, column position will be used as the ID).",
+                                                                                            "name": "useColumnHeaders",
+                                                                                            "type": "select",
+                                                                                            "label": "Use column headers as IDs of the columns",
+                                                                                            "nested": [
+                                                                                                "rpc://google-sheets@2/rpcSheetInput"
+                                                                                            ],
+                                                                                            "default": false,
+                                                                                            "options": [
+                                                                                                {
+                                                                                                    "label": "Yes",
+                                                                                                    "value": true
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "No",
+                                                                                                    "value": false
+                                                                                                }
+                                                                                            ],
+                                                                                            "mappable": false,
+                                                                                            "required": true
+                                                                                        }
+                                                                                    ]
+                                                                                },
+                                                                                {
+                                                                                    "label": "No",
+                                                                                    "value": false,
+                                                                                    "nested": [
+                                                                                        {
+                                                                                            "help": "Please select the column range you want to work with.",
+                                                                                            "name": "tableFirstRow",
+                                                                                            "type": "select",
+                                                                                            "label": "Column range",
+                                                                                            "options": [
+                                                                                                {
+                                                                                                    "label": "A-Z",
+                                                                                                    "value": "A1:Z1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-BZ",
+                                                                                                    "value": "A1:BZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-CZ",
+                                                                                                    "value": "A1:CZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-DZ",
+                                                                                                    "value": "A1:DZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-MZ",
+                                                                                                    "value": "A1:MZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-ZZ",
+                                                                                                    "value": "A1:ZZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                }
+                                                                                            ],
+                                                                                            "mappable": false,
+                                                                                            "required": true
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            ],
+                                                                            "mappable": false,
+                                                                            "required": true
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "mappable": false,
+                                                                "required": true
+                                                            }
+                                                        ]
+                                                    },
+                                                    "mappable": false,
+                                                    "required": true
+                                                }
+                                            ],
+                                            "default": true
+                                        },
+                                        {
+                                            "label": "Shared with me",
+                                            "value": "share",
+                                            "nested": [
+                                                {
+                                                    "name": "spreadsheetId",
+                                                    "type": "file",
+                                                    "label": "Spreadsheet Name",
+                                                    "options": {
+                                                        "ids": true,
+                                                        "store": "rpc://google-sheets@2/listSpreadsheets?share=true",
+                                                        "nested": [
+                                                            {
+                                                                "name": "sheetId",
+                                                                "type": "select",
+                                                                "label": "Sheet Name",
+                                                                "options": {
+                                                                    "store": "rpc://google-sheets@2/rpcSheet",
+                                                                    "nested": [
+                                                                        {
+                                                                            "name": "includesHeaders",
+                                                                            "type": "select",
+                                                                            "label": "Table contains headers",
+                                                                            "default": true,
+                                                                            "options": [
+                                                                                {
+                                                                                    "label": "Yes",
+                                                                                    "value": true,
+                                                                                    "nested": [
+                                                                                        {
+                                                                                            "help": "When enabled, column headers are used as IDs. This allows the module to continue working even if new columns are inserted into the table, without needing to remap values.",
+                                                                                            "name": "useColumnHeaders",
+                                                                                            "type": "select",
+                                                                                            "label": "Use column headers as IDs of the columns",
+                                                                                            "nested": [
+                                                                                                "rpc://google-sheets@2/rpcSheetInput"
+                                                                                            ],
+                                                                                            "default": false,
+                                                                                            "options": [
+                                                                                                {
+                                                                                                    "label": "Yes",
+                                                                                                    "value": true
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "No",
+                                                                                                    "value": false
+                                                                                                }
+                                                                                            ],
+                                                                                            "mappable": false,
+                                                                                            "required": true
+                                                                                        }
+                                                                                    ]
+                                                                                },
+                                                                                {
+                                                                                    "label": "No",
+                                                                                    "value": false,
+                                                                                    "nested": [
+                                                                                        {
+                                                                                            "help": "Please select the column range you want to work with.",
+                                                                                            "name": "tableFirstRow",
+                                                                                            "type": "select",
+                                                                                            "label": "Column range",
+                                                                                            "options": [
+                                                                                                {
+                                                                                                    "label": "A-Z",
+                                                                                                    "value": "A1:Z1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-BZ",
+                                                                                                    "value": "A1:BZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-CZ",
+                                                                                                    "value": "A1:CZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-DZ",
+                                                                                                    "value": "A1:DZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-MZ",
+                                                                                                    "value": "A1:MZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                },
+                                                                                                {
+                                                                                                    "label": "A-ZZ",
+                                                                                                    "value": "A1:ZZ1",
+                                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                }
+                                                                                            ],
+                                                                                            "mappable": false,
+                                                                                            "required": true
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            ],
+                                                                            "mappable": false,
+                                                                            "required": true
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "mappable": false,
+                                                                "required": true
+                                                            }
+                                                        ]
+                                                    },
+                                                    "mappable": false,
+                                                    "required": true
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Google Shared Drive",
+                                            "value": "team",
+                                            "nested": [
+                                                {
+                                                    "help": "Issue the request as a domain administrator\nIf set to`Yes`, then all shared drives of the domain in which the requester is an administrator are returned.",
+                                                    "name": "useDomainAdminAccess",
+                                                    "type": "select",
+                                                    "label": "Use Domain Admin Access",
+                                                    "options": {
+                                                        "store": [
+                                                            {
+                                                                "label": "Yes",
+                                                                "value": true
+                                                            },
+                                                            {
+                                                                "label": "No",
+                                                                "value": false,
+                                                                "default": true
+                                                            }
+                                                        ],
+                                                        "nested": [
+                                                            {
+                                                                "name": "sharedDrive",
+                                                                "type": "select",
+                                                                "label": "Shared Drive",
+                                                                "options": {
+                                                                    "store": "rpc://google-sheets@2/listSharedDrives",
+                                                                    "nested": [
+                                                                        {
+                                                                            "name": "spreadsheetId",
+                                                                            "type": "file",
+                                                                            "label": "Spreadsheet Name",
+                                                                            "options": {
+                                                                                "ids": true,
+                                                                                "store": "rpc://google-sheets@2/listTeamSpreadsheets",
+                                                                                "nested": [
+                                                                                    {
+                                                                                        "name": "sheetId",
+                                                                                        "type": "select",
+                                                                                        "label": "Sheet Name",
+                                                                                        "options": {
+                                                                                            "store": "rpc://google-sheets@2/rpcSheet",
+                                                                                            "nested": [
+                                                                                                {
+                                                                                                    "name": "includesHeaders",
+                                                                                                    "type": "select",
+                                                                                                    "label": "Table contains headers",
+                                                                                                    "default": true,
+                                                                                                    "options": [
+                                                                                                        {
+                                                                                                            "label": "Yes",
+                                                                                                            "value": true,
+                                                                                                            "nested": [
+                                                                                                                {
+                                                                                                                    "help": "When enabled, column headers are used as IDs. This allows the module to continue working even if new columns are inserted into the table, without needing to remap values.",
+                                                                                                                    "name": "useColumnHeaders",
+                                                                                                                    "type": "select",
+                                                                                                                    "label": "Use column headers as IDs of the columns",
+                                                                                                                    "nested": [
+                                                                                                                        "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                                    ],
+                                                                                                                    "default": false,
+                                                                                                                    "options": [
+                                                                                                                        {
+                                                                                                                            "label": "Yes",
+                                                                                                                            "value": true
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "label": "No",
+                                                                                                                            "value": false
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "mappable": false,
+                                                                                                                    "required": true
+                                                                                                                }
+                                                                                                            ]
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "label": "No",
+                                                                                                            "value": false,
+                                                                                                            "nested": [
+                                                                                                                {
+                                                                                                                    "help": "Please select the column range you want to work with.",
+                                                                                                                    "name": "tableFirstRow",
+                                                                                                                    "type": "select",
+                                                                                                                    "label": "Column range",
+                                                                                                                    "options": [
+                                                                                                                        {
+                                                                                                                            "label": "A-Z",
+                                                                                                                            "value": "A1:Z1",
+                                                                                                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "label": "A-BZ",
+                                                                                                                            "value": "A1:BZ1",
+                                                                                                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "label": "A-CZ",
+                                                                                                                            "value": "A1:CZ1",
+                                                                                                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "label": "A-DZ",
+                                                                                                                            "value": "A1:DZ1",
+                                                                                                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "label": "A-MZ",
+                                                                                                                            "value": "A1:MZ1",
+                                                                                                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "label": "A-ZZ",
+                                                                                                                            "value": "A1:ZZ1",
+                                                                                                                            "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "mappable": false,
+                                                                                                                    "required": true
+                                                                                                                }
+                                                                                                            ]
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "mappable": false,
+                                                                                                    "required": true
+                                                                                                }
+                                                                                            ]
+                                                                                        },
+                                                                                        "mappable": false,
+                                                                                        "required": true
+                                                                                    }
+                                                                                ]
+                                                                            },
+                                                                            "mappable": false,
+                                                                            "required": true
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "mappable": false,
+                                                                "required": true
+                                                            }
+                                                        ]
+                                                    },
+                                                    "mappable": false,
+                                                    "required": true
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "mappable": false,
+                                    "required": true
+                                }
+                            ]
+                        },
+                        "from": {
+                            "mode": "chose",
+                            "label": "My Drive",
+                            "nested": [
+                                {
+                                    "name": "spreadsheetId",
+                                    "type": "file",
+                                    "label": "Spreadsheet Name",
+                                    "options": {
+                                        "ids": true,
+                                        "store": "rpc://google-sheets@2/listSpreadsheets",
+                                        "nested": [
+                                            {
+                                                "name": "sheetId",
+                                                "type": "select",
+                                                "label": "Sheet Name",
+                                                "options": {
+                                                    "store": "rpc://google-sheets@2/rpcSheet",
+                                                    "nested": [
+                                                        {
+                                                            "name": "includesHeaders",
+                                                            "type": "select",
+                                                            "label": "Table contains headers",
+                                                            "default": true,
+                                                            "options": [
+                                                                {
+                                                                    "label": "Yes",
+                                                                    "value": true,
+                                                                    "nested": [
+                                                                        {
+                                                                            "help": "When enabled, column header names are used as stable IDs. This protects mappings when columns are added, removed, or reordered in the table. Leave it disabled if you need the module to continue working when columns are renamed (in which case, column position will be used as the ID).",
+                                                                            "name": "useColumnHeaders",
+                                                                            "type": "select",
+                                                                            "label": "Use column headers as IDs of the columns",
+                                                                            "nested": [
+                                                                                "rpc://google-sheets@2/rpcSheetInput"
+                                                                            ],
+                                                                            "default": false,
+                                                                            "options": [
+                                                                                {
+                                                                                    "label": "Yes",
+                                                                                    "value": true
+                                                                                },
+                                                                                {
+                                                                                    "label": "No",
+                                                                                    "value": false
+                                                                                }
+                                                                            ],
+                                                                            "mappable": false,
+                                                                            "required": true
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "label": "No",
+                                                                    "value": false,
+                                                                    "nested": [
+                                                                        {
+                                                                            "help": "Please select the column range you want to work with.",
+                                                                            "name": "tableFirstRow",
+                                                                            "type": "select",
+                                                                            "label": "Column range",
+                                                                            "options": [
+                                                                                {
+                                                                                    "label": "A-Z",
+                                                                                    "value": "A1:Z1",
+                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                },
+                                                                                {
+                                                                                    "label": "A-BZ",
+                                                                                    "value": "A1:BZ1",
+                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                },
+                                                                                {
+                                                                                    "label": "A-CZ",
+                                                                                    "value": "A1:CZ1",
+                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                },
+                                                                                {
+                                                                                    "label": "A-DZ",
+                                                                                    "value": "A1:DZ1",
+                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                },
+                                                                                {
+                                                                                    "label": "A-MZ",
+                                                                                    "value": "A1:MZ1",
+                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                },
+                                                                                {
+                                                                                    "label": "A-ZZ",
+                                                                                    "value": "A1:ZZ1",
+                                                                                    "nested": "rpc://google-sheets@2/rpcSheetInput"
+                                                                                }
+                                                                            ],
+                                                                            "mappable": false,
+                                                                            "required": true
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ],
+                                                            "mappable": false,
+                                                            "required": true
+                                                        }
+                                                    ]
+                                                },
+                                                "mappable": false,
+                                                "required": true
+                                            }
+                                        ]
+                                    },
+                                    "mappable": false,
+                                    "required": true
+                                }
+                            ]
+                        },
+                        "spreadsheetId": {
+                            "mode": "chose",
+                            "path": [
+                                "Untitled spreadsheet"
+                            ]
+                        },
+                        "sheetId": {
+                            "mode": "chose",
+                            "label": "Sheet1"
+                        },
+                        "includesHeaders": {
+                            "mode": "chose",
+                            "label": "Yes",
+                            "nested": [
+                                {
+                                    "help": "When enabled, column header names are used as stable IDs. This protects mappings when columns are added, removed, or reordered in the table. Leave it disabled if you need the module to continue working when columns are renamed (in which case, column position will be used as the ID).",
+                                    "name": "useColumnHeaders",
+                                    "type": "select",
+                                    "label": "Use column headers as IDs of the columns",
+                                    "nested": [
+                                        "rpc://google-sheets@2/rpcSheetInput"
+                                    ],
+                                    "default": false,
+                                    "options": [
+                                        {
+                                            "label": "Yes",
+                                            "value": true
+                                        },
+                                        {
+                                            "label": "No",
+                                            "value": false
+                                        }
+                                    ],
+                                    "mappable": false,
+                                    "required": true
+                                }
+                            ]
+                        },
+                        "useColumnHeaders": {
+                            "mode": "chose",
+                            "label": "No"
+                        },
+                        "valueInputOption": {
+                            "mode": "chose",
+                            "label": "User entered"
+                        },
+                        "insertDataOption": {
+                            "mode": "chose",
+                            "label": "Insert rows"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "mode",
+                        "type": "select",
+                        "label": "Search Method",
+                        "default": "select",
+                        "mappable": false,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "Drive",
+                        "mappable": false,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "file",
+                        "label": "Spreadsheet Name",
+                        "mappable": false,
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "select",
+                        "label": "Sheet Name",
+                        "mappable": false,
+                        "required": true
+                    },
+                    {
+                        "name": "includesHeaders",
+                        "type": "select",
+                        "label": "Table contains headers",
+                        "default": true,
+                        "mappable": false,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "true",
+                                "false"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "useColumnHeaders",
+                        "type": "select",
+                        "label": "Use column headers as IDs of the columns",
+                        "default": false,
+                        "mappable": false,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "true",
+                                "false"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "values",
+                        "label": "Values in columns",
+                        "type": "collection",
+                        "spec": [
+                            {
+                                "name": "0",
+                                "label": "A",
+                                "type": "text"
+                            },
+                            {
+                                "name": "1",
+                                "label": "B",
+                                "type": "text"
+                            },
+                            {
+                                "name": "2",
+                                "label": "C",
+                                "type": "text"
+                            },
+                            {
+                                "name": "3",
+                                "label": "D",
+                                "type": "text"
+                            },
+                            {
+                                "name": "4",
+                                "label": "E",
+                                "type": "text"
+                            },
+                            {
+                                "name": "5",
+                                "label": "F",
+                                "type": "text"
+                            },
+                            {
+                                "name": "6",
+                                "label": "G",
+                                "type": "text"
+                            },
+                            {
+                                "name": "7",
+                                "label": "H",
+                                "type": "text"
+                            },
+                            {
+                                "name": "8",
+                                "label": "I",
+                                "type": "text"
+                            },
+                            {
+                                "name": "9",
+                                "label": "J",
+                                "type": "text"
+                            },
+                            {
+                                "name": "10",
+                                "label": "K",
+                                "type": "text"
+                            },
+                            {
+                                "name": "11",
+                                "label": "L",
+                                "type": "text"
+                            },
+                            {
+                                "name": "12",
+                                "label": "M",
+                                "type": "text"
+                            },
+                            {
+                                "name": "13",
+                                "label": "N",
+                                "type": "text"
+                            },
+                            {
+                                "name": "14",
+                                "label": "O",
+                                "type": "text"
+                            },
+                            {
+                                "name": "15",
+                                "label": "P",
+                                "type": "text"
+                            },
+                            {
+                                "name": "16",
+                                "label": "Q",
+                                "type": "text"
+                            },
+                            {
+                                "name": "17",
+                                "label": "R",
+                                "type": "text"
+                            },
+                            {
+                                "name": "18",
+                                "label": "S",
+                                "type": "text"
+                            },
+                            {
+                                "name": "19",
+                                "label": "T",
+                                "type": "text"
+                            },
+                            {
+                                "name": "20",
+                                "label": "U",
+                                "type": "text"
+                            },
+                            {
+                                "name": "21",
+                                "label": "V",
+                                "type": "text"
+                            },
+                            {
+                                "name": "22",
+                                "label": "W",
+                                "type": "text"
+                            },
+                            {
+                                "name": "23",
+                                "label": "X",
+                                "type": "text"
+                            },
+                            {
+                                "name": "24",
+                                "label": "Y",
+                                "type": "text"
+                            },
+                            {
+                                "name": "25",
+                                "label": "Z",
+                                "type": "text"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "insertUnformatted",
+                        "type": "boolean",
+                        "label": "Unformatted",
+                        "default": false,
+                        "required": true
+                    },
+                    {
+                        "name": "valueInputOption",
+                        "type": "select",
+                        "label": "Value input option",
+                        "default": "USER_ENTERED",
+                        "advanced": true,
+                        "editable": true,
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "insertDataOption",
+                        "type": "select",
+                        "label": "Insert data option",
+                        "default": "INSERT_ROWS",
+                        "advanced": true,
+                        "editable": true,
+                        "validate": {
+                            "enum": [
+                                "INSERT_ROWS",
+                                "OVERWRITE"
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
